@@ -46,3 +46,20 @@ print("High Value Orders:", high_value_orders)
 # ---------------------------------------------------------
 # 3. Grouping Records Manually (Pre-Pandas GroupBy Logic)
 # ---------------------------------------------------------
+# Good exercise to understand what groupby() actually does under the hood
+spend_by_customer = {}
+for order in raw_orders:
+    cust = order["customer"]
+    spend_by_customer[cust] = spend_by_customer.get(cust, 0) + order["amount"]
+
+print("Spend by Customer:", spend_by_customer)
+
+
+# ---------------------------------------------------------
+# 4. Set Operations for Data Validation
+# ---------------------------------------------------------
+expected_ids = {"ORD-101", "ORD-102", "ORD-103", "ORD-104", "ORD-105"}
+received_ids = {order["order_id"] for order in raw_orders}
+
+missing_ids = expected_ids - received_ids
+print("Missing Order IDs:", missing_ids)
