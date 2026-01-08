@@ -47,3 +47,16 @@ print("Branch Totals from CSV:", branch_totals)
 # ---------------------------------------------------------
 summary_payload = {
     "report_month": "2026-01",
+    "total_branches": len(branch_totals),
+    "branch_revenue": branch_totals,
+}
+
+with open(json_path, mode="w", encoding="utf-8") as f:
+    json.dump(summary_payload, f, indent=2)
+
+# Read JSON back to verify structure
+with open(json_path, mode="r", encoding="utf-8") as f:
+    loaded_data = json.load(f)
+
+print("Loaded JSON Report Month:", loaded_data["report_month"])
+print("Kanpur Central Revenue:", loaded_data["branch_revenue"]["Kanpur_Central"])
