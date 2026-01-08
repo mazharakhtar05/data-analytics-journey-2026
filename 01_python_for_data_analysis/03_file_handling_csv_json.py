@@ -25,3 +25,25 @@ sales_rows = [
 ]
 
 # Always pass newline="" on Windows/cross-platform so blank lines aren't inserted
+with open(csv_path, mode="w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["branch", "category", "revenue"])
+    writer.writeheader()
+    writer.writerows(sales_rows)
+
+# Read back and aggregate revenue by branch
+branch_totals = {}
+with open(csv_path, mode="r", encoding="utf-8") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        branch = row["branch"]
+        rev = float(row["revenue"])
+        branch_totals[branch] = branch_totals.get(branch, 0.0) + rev
+
+print("Branch Totals from CSV:", branch_totals)
+
+
+# ---------------------------------------------------------
+# 2. Exporting & Parsing Structured JSON
+# ---------------------------------------------------------
+summary_payload = {
+    "report_month": "2026-01",
