@@ -27,3 +27,32 @@ def parse_transaction(row):
     try:
         tx_id = row["id"]
         qty = int(row["qty"])
+        price = float(row["unit_price"])
+
+        if qty <= 0:
+            raise ValueError(f"Quantity must be positive, got {qty}")
+
+    except KeyError as e:
+        logging.warning(f"Skipping row due to missing column: {e}")
+        return None
+    except (ValueError, TypeError) as e:
+        logging.warning(f"Row {row.get('id')} rejected -> {e}")
+        return None
+    else:
+        # Runs only if no exception occurred
+        return {
+            "id": tx_id,
+            "qty": qty,
+            "unit_price": price,
+            "total": round(qty * price, 2),
+        }
+
+
+clean_records = []
+for record in raw_transactions:
+    parsed = parse_transaction(record)
+    if parsed is not None:
+        clean_records.append(parsed)
+
+logging.info(f"Finished processing: {len(clean_records)}/{len(raw_transactions)} valid rows.")
+print("Clean Output:", clean_records)
