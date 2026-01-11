@@ -44,3 +44,19 @@ raw_contacts = [
 ]
 
 cleaned_contacts = []
+for entry in raw_contacts:
+    parts = [p.strip() for p in entry.split("|")]
+    name = parts[0].replace("_", " ").title()
+
+    # Keep only last 10 digits of phone number
+    digits_only = re.sub(r"\D", "", parts[1])
+    phone_10 = digits_only[-10:] if len(digits_only) >= 10 else None
+
+    # Extract product code after 'SKU:'
+    sku_match = re.search(r"SKU:\s*([A-Z]+-\d+)", parts[2])
+    sku = sku_match.group(1) if sku_match else "UNKNOWN"
+
+    cleaned_contacts.append({"name": name, "phone": phone_10, "sku": sku})
+
+for c in cleaned_contacts:
+    print(c)
