@@ -30,3 +30,35 @@ def parse_date_safe(text):
 def parse_amount_safe(text):
     cleaned = text.replace("Rs.", "").replace(",", "").strip()
     val = float(cleaned)
+    if val < 0:
+        raise ValueError("Negative amount")
+    return val
+
+
+def process_order_logs(lines):
+    seen_ids = set()
+    clean_orders = []
+    skipped_count = 0
+
+    for line_no, line in enumerate(lines, start=1):
+        parts = [col.strip() for col in line.split("|")]
+        if len(parts) != 6:
+            skipped_count += 1
+            continue
+
+        txn_id, raw_date, raw_city, raw_cat, raw_amt, status = parts
+
+        # Deduplicate by transaction ID
+        if txn_id in seen_ids:
+            skipped_count += 1
+            continue
+        seen_ids.add(txn_id)
+
+        # Ignore cancelled orders from revenue calculation
+        if status.upper() != "COMPLETED":
+            skipped_count += 1
+            continue
+
+        try:
+            clean_date = parse_date_safe(raw_date)
+            amount = parse_amount_safe(raw_amt)
