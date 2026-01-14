@@ -62,3 +62,31 @@ def process_order_logs(lines):
         try:
             clean_date = parse_date_safe(raw_date)
             amount = parse_amount_safe(raw_amt)
+        except ValueError:
+            skipped_count += 1
+            continue
+
+        clean_orders.append({
+            "txn_id": txn_id,
+            "date": clean_date,
+            "city": raw_city.title(),
+            "category": raw_cat.title(),
+            "amount": amount,
+        })
+
+    return clean_orders, skipped_count
+
+
+if __name__ == "__main__":
+    orders, skipped = process_order_logs(RAW_LOG_LINES)
+
+    # Summarize revenue by city
+    city_revenue = {}
+    for o in orders:
+        city_revenue[o["city"]] = city_revenue.get(o["city"], 0.0) + o["amount"]
+
+    print(f"Valid Completed Orders: {len(orders)} | Skipped/Duplicate/Invalid: {skipped}")
+    print("Clean Records:")
+    for item in orders:
+        print(" ", item)
+    print("Revenue by City:", city_revenue)
