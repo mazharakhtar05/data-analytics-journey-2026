@@ -22,3 +22,27 @@ INSERT INTO restaurant_orders VALUES
     ('Lucknow', 'Kebab Corner',   '2026-01-01', 165000);
 
 -- 1. Rank restaurants within each city for Jan 2026 (handling ties cleanly with DENSE_RANK)
+WITH jan_sales AS (
+    SELECT city, restaurant_name, monthly_revenue
+    FROM restaurant_orders
+    WHERE order_month = '2026-01-01'
+)
+SELECT
+    city,
+    restaurant_name,
+    monthly_revenue,
+    ROW_NUMBER() OVER (PARTITION BY city ORDER BY monthly_revenue DESC) AS row_num,
+    RANK()       OVER (PARTITION BY city ORDER BY monthly_revenue DESC) AS rnk,
+    DENSE_RANK() OVER (PARTITION BY city ORDER BY monthly_revenue DESC) AS dense_rnk
+FROM jan_sales;
+
+-- 2. Month-over-Month growth and cumulative revenue for Spice Hub using LAG & SUM OVER
+SELECT
+    restaurant_name,
+    order_month,
+    monthly_revenue,
+    LAG(monthly_revenue) OVER (PARTITION BY restaurant_name ORDER BY order_month) AS prev_month_rev,
+    SUM(monthly_revenue) OVER (PARTITION BY restaurant_name ORDER BY order_month) AS running_total_rev
+FROM restaurant_orders
+WHERE restaurant_name = 'Spice Hub'
+ORDER BY order_month;
