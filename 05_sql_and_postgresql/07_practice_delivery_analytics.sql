@@ -62,3 +62,31 @@ WITH rest_metrics AS (
 )
 SELECT
     DENSE_RANK() OVER (ORDER BY total_revenue DESC) AS revenue_rank,
+    rest_name,
+    cuisine,
+    total_orders,
+    total_revenue,
+    avg_delivery_mins
+FROM rest_metrics;
+
+-- Query 2: High-value repeat customers (2+ orders AND > 1,200 total spend)
+SELECT
+    c.cust_name,
+    c.city,
+    COUNT(o.order_id) AS order_count,
+    SUM(o.amount)     AS lifetime_spend
+FROM practice_customers c
+JOIN practice_orders o ON c.cust_id = o.cust_id
+GROUP BY c.cust_name, c.city
+HAVING COUNT(o.order_id) >= 2
+   AND SUM(o.amount) > 1200
+ORDER BY lifetime_spend DESC;
+
+-- Query 3: 2-hour demand-window breakdown
+SELECT
+    FLOOR(EXTRACT(HOUR FROM order_ts) / 2) * 2 AS hour_bucket_start,
+    COUNT(*)                                   AS orders_in_window,
+    SUM(amount)                                AS revenue_in_window
+FROM practice_orders
+GROUP BY 1
+ORDER BY orders_in_window DESC;
