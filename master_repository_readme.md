@@ -9,3 +9,22 @@
 ---
 
 ## Overview
+
+I started my Data Science journey in **January 2026**, beginning with **Phase 1: Data Analytics**. This repository documents my month-by-month progression—from core Python data structures and vectorized NumPy operations to Pandas data wrangling, exploratory visualization, relational schema design, PostgreSQL window queries, and automated ETL pipelines.
+
+Each numbered folder contains standalone, runnable scripts and Jupyter Notebooks with inline notes explaining *why* specific techniques are used in real analytical workflows.
+
+---
+
+## 2026 Chronological Roadmap
+
+| Period | Module / Milestone | Focus & Deliverables |
+| :--- | :--- | :--- |
+| **Jan 2026** | **Python & NumPy Core** | Nested data structures, comprehensions, file I/O, exception handling, regex/date cleaning, NumPy broadcasting, boolean masking, and `np.nan` handling. |
+| **Feb 2026** | **Pandas & Visualization** | Multi-table merges without fan-out duplicates, group-wise imputation, `.str`/`.dt` wrangling, pivot tables, Matplotlib subplots, and Seaborn statistical charts. |
+| **Mar 2026** | **SQL & PostgreSQL Mastery** | Normalized schema design (`PK`/`FK`/`CHECK`), `INNER`/`LEFT` joins, `HAVING` segmentation, CTEs (`WITH`), window functions (`RANK`, `DENSE_RANK`, `LAG`), and `EXTRACT()` bucketing. |
+| **Apr 2026** | **Pre-Project EDA & Statistics** | Python-to-SQLite workflows (`pd.read_sql_query`), skewness & IQR outliers, hypothesis testing (`ttest_ind`, `chi2_contingency`), and cohort retention heatmaps.<br>*Certification:* **Data Fundamentals — IBM (Apr 2026)** |
+| **May – Jun 2026** | **Project 1: Customer Churn & Retention Analysis** | Consolidated 3 SQLite tables (5,000 subscribers, billing plans, 10,563 support tickets) to investigate a 27.72% overall churn rate across plans and escalation tiers. |
+| **Jul 2026** | **Database Normalization & SQLAlchemy Bridge** | 1NF–3NF decomposition, rolling window frames (`ROWS BETWEEN`), `generate_series()` calendar gap filling, and loading DataFrames via `SQLAlchemy`. |
+| **Aug – Sep 2026** | **Project 2: Zomato Food Delivery Relational SQL Analysis** | Architected a 5-table PostgreSQL schema (`customers`, `restaurants`, `orders`, `riders`, `deliveries`), segmented repeat buyers (`>5` orders, `>1,000` spend), and built 2-hour demand-window queries.<br>*Certification:* **Exploratory Data Analysis — Infosys (Sep 2026)** |
+| **Oct – Nov 2026** | **Project 3: Walmart Retail Sales & Profit Analysis** | Engineered an automated Python-to-PostgreSQL ETL pipeline (cleaning 10,051 raw rows down to 9,969 valid records across 100 branches) and executed 10 KPI & YoY window queries. |
