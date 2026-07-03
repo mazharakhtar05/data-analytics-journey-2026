@@ -41,3 +41,32 @@ CREATE TABLE norm_order_items (
     quantity      INT           NOT NULL CHECK (quantity > 0)
 );
 
+-- Seed sample 3NF records
+INSERT INTO norm_customers (cust_name, cust_city) VALUES
+    ('Aman Verma', 'Kanpur'),
+    ('Priya Nair', 'Lucknow');
+
+INSERT INTO norm_restaurants (rest_name, rest_city, cuisine) VALUES
+    ('Awadh Biryani', 'Lucknow', 'Mughlai'),
+    ('Tandoor Junction', 'Kanpur', 'North Indian');
+
+INSERT INTO norm_orders (cust_id, rest_id, order_ts) VALUES
+    (1, 2, '2026-07-04 13:15:00'),
+    (2, 1, '2026-07-04 20:40:00');
+
+INSERT INTO norm_order_items (order_id, item_name, unit_price, quantity) VALUES
+    (1, 'Paneer Tikka', 260.00, 2),
+    (1, 'Garlic Naan',   55.00, 4),
+    (2, 'Mutton Biryani', 420.00, 1);
+
+-- Reconstruct full order invoice cleanly via normalized joins
+SELECT
+    o.order_id,
+    c.cust_name,
+    r.rest_name,
+    SUM(oi.unit_price * oi.quantity) AS order_total
+FROM norm_orders o
+JOIN norm_customers c    ON o.cust_id = c.cust_id
+JOIN norm_restaurants r  ON o.rest_id = r.rest_id
+JOIN norm_order_items oi ON o.order_id = oi.order_id
+GROUP BY o.order_id, c.cust_name, r.rest_name;
