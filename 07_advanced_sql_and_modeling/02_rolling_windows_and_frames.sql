@@ -23,3 +23,24 @@ INSERT INTO daily_store_sales VALUES
 -- 1. 3-Day Moving Average & Cumulative Month-to-Date Revenue
 SELECT
     sale_date,
+    revenue,
+    ROUND(
+        AVG(revenue) OVER (
+            ORDER BY sale_date
+            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+        ), 2
+    ) AS moving_avg_3d,
+    SUM(revenue) OVER (
+        ORDER BY sale_date
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS cumulative_rev
+FROM daily_store_sales
+ORDER BY sale_date;
+
+-- 2. Bucket days into 4 performance quartiles using NTILE(4)
+SELECT
+    sale_date,
+    revenue,
+    NTILE(4) OVER (ORDER BY revenue DESC) AS performance_quartile
+FROM daily_store_sales
+ORDER BY revenue DESC;
