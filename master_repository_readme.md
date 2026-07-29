@@ -40,3 +40,14 @@ data-analytics-journey-2026/
 ├── 01_python_for_data_analysis/       # Jan 2026: Data structures, file I/O, regex, log parsing
 ├── 02_numpy_fundamentals/             # Jan 2026: Arrays, broadcasting, axis logic, NaN handling
 ├── 03_pandas_data_wrangling/          # Feb 2026: Cleaning, groupby, pivots, safe multi-table joins
+├── 04_data_visualization/             # Feb 2026: Matplotlib subplots, Seaborn EDA & cheatsheet
+├── 05_sql_and_postgresql/             # Mar 2026: Constraints, joins, CTEs, window functions
+├── 06_mini_eda_practice/              # Apr 2026: SQLite integration, hypothesis tests & cohorts
+├── 07_advanced_sql_and_modeling/      # Jul 2026: 1NF-3NF modeling, rolling frames & SQLAlchemy
+└── 08_etl_and_ongoing_practice/       # Dec 2026: Modular ETL, data quality checks & F1 EDA
+```
+
+---
+
+## Featured Capstone Projects (2026)
+
