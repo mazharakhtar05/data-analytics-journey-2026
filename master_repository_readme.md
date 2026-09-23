@@ -51,3 +51,11 @@ data-analytics-journey-2026/
 
 ## Featured Capstone Projects (2026)
 
+1. **Walmart Retail Sales & Profit Analysis** *(Oct – Nov 2026)*  
+   *Stack:* Python, Pandas, SQLAlchemy, PostgreSQL  
+   *Highlights:* Automated ETL pipeline cleaning 10,051 raw retail transactions (removing 51 duplicates and 31 nulls) across 100 branches; uncovered top segments (Fashion Accessories at \$489.5K revenue / \$192.3K profit), peak Afternoon shift demand (4,636 transactions), Credit Card share (42.7%), and branch YoY declines up to 62.62% (`WALM045`).
+
+2. **Zomato Food Delivery Relational SQL Analysis** *(Aug – Sep 2026)*  
+   *Stack:* PostgreSQL, SQL, Data Modeling  
+   *Highlights:* Normalized 5-table relational database schema with primary/foreign key constraints; used `DENSE_RANK()`, `HAVING` filters, and `CASE`/`EXTRACT` 2-hour demand bucketing to analyze customer lifetime spend, repeat orders, and delivery bottlenecks.
+
