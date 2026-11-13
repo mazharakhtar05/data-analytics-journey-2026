@@ -59,3 +59,11 @@ data-analytics-journey-2026/
    *Stack:* PostgreSQL, SQL, Data Modeling  
    *Highlights:* Normalized 5-table relational database schema with primary/foreign key constraints; used `DENSE_RANK()`, `HAVING` filters, and `CASE`/`EXTRACT` 2-hour demand bucketing to analyze customer lifetime spend, repeat orders, and delivery bottlenecks.
 
+3. **Customer Churn & Retention Analysis** *(May – Jun 2026)*  
+   *Stack:* Python, Pandas, Matplotlib, Seaborn, SQLite  
+   *Highlights:* Consolidated 5,000 subscribers, billing plans, and 10,563 support tickets; engineered `tenure_days`, `complaint_count`, `escalations`, and `churn_risk` tiers, revealing Basic plan churn at 32.96% (vs. 19.18% for Premium) and 33.12% customer escalation rates.
+
+---
+
+## Certifications
+* **Exploratory Data Analysis** — Infosys *(Sep 2026)*
