@@ -67,3 +67,11 @@ data-analytics-journey-2026/
 
 ## Certifications
 * **Exploratory Data Analysis** — Infosys *(Sep 2026)*
+* **Data Fundamentals** — IBM *(Apr 2026)*
+* **SQL for Data Science** — UC Davis *(Aug 2025)*
+
+---
+
+## Connect
+* **GitHub:** [github.com/mazharakhtar05](https://github.com/mazharakhtar05)
+* **LinkedIn:** [linkedin.com/in/mazharakhtar](https://linkedin.com/in/mazharakhtar)
